@@ -2,7 +2,7 @@
 // with a hash of index.html, so every deploy gets a new cache name and a
 // byte-changed worker. Phones drop the old cache and pick up the new build.
 // The page is network-first. The cache is only used offline or if the network hangs.
-const BUILD='648ef62dd7f5';
+const BUILD='43cb02ffacd5';
 const CACHE='mm-'+BUILD;
 const CORE=['./','index.html','manifest.json','icons/favicon-32.png','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png',
   'icons/splash-1320x2868.png','icons/splash-2868x1320.png',
@@ -13,6 +13,8 @@ const CORE=['./','index.html','manifest.json','icons/favicon-32.png','icons/icon
   'screens/save-tall.webp','screens/save-wide.webp',
   'screens/tile-snow.webp','screens/tile-glacier.webp','screens/tile-frostrock.webp','screens/tile-mud.webp',
   'screens/tile-swamp.webp','screens/tile-bog.webp','screens/tile-ash.webp','screens/tile-lava.webp'];
+// music/*.m4a is not precached (the tracks are several megabytes). The fetch
+// handler below stores each file in this cache the first time it is played.
 const BASE=new URL('./',self.location).href;
 const abs=p=>new URL(p,BASE).href;
 const PAGES=new Set([abs('./'),abs('index.html')]);
@@ -45,6 +47,7 @@ self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
   const u=new URL(r.url);u.search='';u.hash='';const h=u.href;
   if(PAGES.has(h)){e.respondWith(netFirst());return;}
+  if(h.includes('/music/')&&h.endsWith('.m4a')){e.respondWith(caches.open(CACHE).then(c=>c.match(h).then(m=>m||fetch(r).then(res=>{if(res&&res.ok)c.put(h,res.clone());return res;}))));return;}
   if(ASSETS.has(h)||h.includes('/art/'))e.respondWith(caches.match(h).then(m=>m||fetch(r)));
 });
 self.addEventListener('message',e=>{if(e.data==='build'&&e.source)e.source.postMessage({build:BUILD});});
