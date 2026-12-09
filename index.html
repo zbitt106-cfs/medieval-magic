@@ -17,7 +17,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (orientation: portrait)" href="./icons/splash-1320x2868.png">
   <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (orientation: landscape)" href="./icons/splash-2868x1320.png">
   <script type="module" crossorigin>var e=null,t=!1,n=!1,r=[];function i(){if(t)return null;try{return e||=new AudioContext,e}catch{return null}}var mmGain=null,mmCur=null,mmBuf={},mmLoad={},mmBattleUntil=0,mmWant=null,mmHeard=!1;
-var MM={title:{loopStart:0,fade:0},day:{loopStart:10,fade:0},night:{loopStart:11,fade:3},tavern:{loopStart:0,fade:0},battle:{loopStart:0,fade:0},dragon:{loopStart:11.64,fade:.18}};
+// No downbeat before the 0:58.64 splice repeats, so dragon restarts at the top instead of crossfading two hits.
+var MM={title:{loopStart:0,fade:0},day:{loopStart:10,fade:0},night:{loopStart:11,fade:3},tavern:{loopStart:0,fade:0},battle:{loopStart:0,fade:0},dragon:{loopStart:0,fade:0}};
 function mmMaster(){if(!mmGain){mmGain=e.createGain(),mmGain.gain.value=.4,mmGain.connect(e.destination)}return mmGain}
 function mmListen(){if(mmHeard)return;mmHeard=!0;document.addEventListener(`visibilitychange`,()=>{if(!e)return;document.hidden?e.suspend():n&&!t&&e.resume()})}
 function mmFetch(k){if(!e||mmBuf[k]||mmLoad[k])return;let c=e;mmLoad[k]=fetch(`./music/${k}.m4a`).then(e=>{if(!e.ok)throw Error(e.status);return e.arrayBuffer()}).then(e=>c.decodeAudioData(e)).then(e=>{mmBuf[k]=e}).catch(()=>{mmLoad[k]=null})}
