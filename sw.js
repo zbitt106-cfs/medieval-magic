@@ -2,14 +2,14 @@
 // with a hash of index.html, so every deploy gets a new cache name and a
 // byte-changed worker. Phones drop the old cache and pick up the new build.
 // The page is network-first. The cache is only used offline or if the network hangs.
-const BUILD='3671b48e5986';
+const BUILD='103ff22aec43';
 const CACHE='mm-'+BUILD;
 const CORE=['./','index.html','manifest.json','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png',
   'icons/splash-1320x2868.png','icons/splash-2868x1320.png',
   'screens/title.webp','screens/creation.webp','screens/map.webp',
   'screens/splash-tall.webp','screens/splash-wide.webp',
-  // Save menu paintings. Replace these two files to swap the castle-gate art
-  // (tall 1290x2796, wide 2560x1440). They are cover-fit, not stretched.
+  // Castle-gate save menu. Cover-fit, cropped toward the bottom-right gate.
+  // tall 1290x2796, wide 2560x1440.
   'screens/save-tall.webp','screens/save-wide.webp',
   'screens/tile-snow.webp','screens/tile-glacier.webp','screens/tile-frostrock.webp','screens/tile-mud.webp',
   'screens/tile-swamp.webp','screens/tile-bog.webp','screens/tile-ash.webp','screens/tile-lava.webp'];
