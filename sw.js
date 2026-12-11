@@ -2,7 +2,7 @@
 // with a hash of index.html, so every deploy gets a new cache name and a
 // byte-changed worker. Phones drop the old cache and pick up the new build.
 // The page is network-first. The cache is only used offline or if the network hangs.
-const BUILD='760c8a1387cb';
+const BUILD='fdb247337265';
 const CACHE='mm-'+BUILD;
 const CORE=['./','index.html','manifest.json','icons/favicon-32.png','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png',
   'icons/splash-1320x2868.png','icons/splash-2868x1320.png',
